@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Tutorial Fornecedor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Página com mockup de smartphone (S20 FE 20:9) e vídeo." />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- FAVICON -->
+  <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2300c853'/%3E%3C/svg%3E">
+  <link rel="mask-icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2300c853'/%3E%3C/svg%3E"
+        color="#00c853">
+
+  <!-- CSP (Vimeo) -->
+  <meta http-equiv="Content-Security-Policy"
+        content="
+          default-src 'self';
+          script-src 'self' 'unsafe-inline' https://player.vimeo.com;
+          style-src 'self' 'unsafe-inline';
+          img-src 'self' data:;
+          media-src 'self';
+          font-src 'self';
+          connect-src 'self';
+          object-src 'none';
+          frame-src https://player.vimeo.com;
+          frame-ancestors 'none';
+          base-uri 'self';
+          form-action 'self';
+          upgrade-insecure-requests
+        ">
+
+  <style>
+    :root{
+      --bg:#f7f7fb; --surface:#ffffff; --ink:#0f172a; --muted:#6b7280; --border:#e6e7eb;
+      --brand:#ff7a1a; --brand-700:#e16911; --brand-900:#b14f08; --success:#16a34a;
+      --radius:16px; --shadow-sm:0 2px 10px rgba(17,24,39,.06); --shadow-md:0 12px 28px rgba(17,24,39,.10);
+      --maxw:1200px; --focus:2px solid color-mix(in oklab, var(--brand) 55%, white);
+      --pad: clamp(16px, 4vw, 24px);
+    }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#0b0d12; --surface:#0f131b; --ink:#e5e7eb; --muted:#9aa3b2; --border:#1c2431;
+        --shadow-sm:0 2px 10px rgba(0,0,0,.35); --shadow-md:0 18px 40px rgba(0,0,0,.45);
+        --focus:2px solid color-mix(in oklab, var(--brand) 55%, black);
+      }
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Arial,"Noto Sans";
+      color:var(--ink); background:var(--bg);
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+      padding-left:env(safe-area-inset-left); padding-right:env(safe-area-inset-right);
+      scroll-behavior:smooth; overscroll-behavior-y:contain;
+    }
+    .wrap{max-width:var(--maxw); margin-inline:auto; padding:var(--pad)}
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter:saturate(140%) blur(8px);
+      background:color-mix(in oklab, var(--bg) 86%, transparent);
+      border-bottom:1px solid var(--border);
+      padding-top:env(safe-area-inset-top);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:10px}
+    .brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:inherit}
+    .brand img{width:clamp(56px,10vw,72px); height:clamp(56px,10vw,72px); object-fit:contain; border-radius:12px; background:#fff; box-shadow:var(--shadow-sm)}
+    .chip{font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:8px 12px; border-radius:999px; color:#fff; background:linear-gradient(135deg,var(--brand),var(--brand-700)); box-shadow:var(--shadow-sm)}
+
+    main{padding:clamp(12px,2vw,20px) 0 40px}
+    .card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-md); padding:var(--pad); overflow:hidden}
+
+    .grid{
+      display:grid; gap:18px;
+      grid-template-areas:
+        'device2'
+        'device'
+        'content'
+        'steps'
+        'web';
+    }
+    .grid>*{min-width:0}
+    @media (min-width:981px){
+      .grid{
+        grid-template-columns:minmax(280px,420px) 1fr;
+        gap:clamp(18px,2.6vw,28px);
+        grid-template-areas:
+          'device2 content'
+          'device  content'
+          'steps   steps'
+          'web     web';
+      }
+    }
+
+    .device-wrap{grid-area:device; display:grid; align-items:start; justify-items:center}
+    .device-wrap--top{grid-area:device2; display:grid; align-items:start; justify-items:center}
+    .device-title{margin:0 0 10px; font-size:clamp(16px,3.4vw,18px); font-weight:800; text-align:center}
+
+    .content{grid-area:content; padding:4px}
+    .steps{grid-area:steps; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 16px; box-shadow:var(--shadow-sm)}
+    .web-demo{grid-area:web; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px; box-shadow:var(--shadow-sm)}
+
+    /* Smartphone */
+    .device{
+      width:100%; max-width:420px; aspect-ratio:9/20; position:relative;
+      border-radius:36px; overflow:hidden;
+      background:radial-gradient(120% 60% at 50% -10%, rgba(255,255,255,.18), transparent 42%), #0c0d0f;
+      border:10px solid #0a0b0e;
+      box-shadow:0 18px 40px rgba(0,0,0,.25), inset 0 0 0 2px rgba(255,255,255,.06), inset 0 0 18px rgba(255,255,255,.06);
+    }
+    .screen{position:absolute; inset:8px; border-radius:28px; overflow:hidden; background:#000; display:grid; place-items:center}
+    .punch{position:absolute; top:10px; left:50%; transform:translateX(-50%); width:18px; height:18px; border-radius:50%; background:#0a0b0e; box-shadow:0 0 0 2px rgba(0,0,0,.55), inset 0 1px 2px rgba(255,255,255,.08)}
+    .screen video, .screen iframe{width:100%; height:100%; object-fit:cover; display:block; background:#000; border:0}
+
+    /* Web video */
+    .web-demo__title{margin:0 0 12px; font-size:clamp(18px,4.3vw,22px); text-align:center}
+    .web-demo__frame{width:100%; border-radius:14px; border:1px solid var(--border); box-shadow:var(--shadow-sm); overflow:hidden; background:#000; aspect-ratio:16/9; display:grid; place-items:center}
+    .web-demo__video{width:100%; height:100%; object-fit:cover; display:block; background:#000}
+
+    /* Texto e botões */
+    .eyebrow{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; margin:0 0 6px}
+    h1{margin:0 0 10px; font-size:clamp(24px,3.6vw,36px); line-height:1.2}
+    .meta{color:var(--muted); font-size:13px; margin:0 0 12px}
+    .lead{font-size:clamp(15px,2.6vw,18px); margin:0 0 12px}
+    .list{margin:0 0 6px; padding-left:18px}
+    .steps h2{margin:0 0 10px; font-size:clamp(18px,4.3vw,20px)}
+    .steps ol{margin:0; padding-left:20px; line-height:1.7}
+    .actions{display:flex; flex-direction:column; gap:10px; margin-top:16px}
+    @media (min-width:560px){ .actions{flex-direction:row; flex-wrap:wrap} }
+    .btn{
+      --bg:var(--brand); --bg-h:var(--brand-700); --bg-a:var(--brand-900); --fg:#fff; --bd:color-mix(in oklab, var(--bg)82%, black);
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      width:100%; padding:14px 16px; border-radius:12px;
+      background:var(--bg); color:var(--fg); border:1px solid var(--bd);
+      font-weight:800; font-size:16px; letter-spacing:.2px; text-decoration:none; cursor:pointer;
+      box-shadow:0 1px 0 rgba(255,255,255,.06) inset, var(--shadow-sm);
+      transition:transform .15s, box-shadow .15s, background .15s; touch-action:manipulation
+    }
+    @media (min-width:560px){ .btn{width:auto} }
+    .btn:hover{transform:translateY(-1px); box-shadow:var(--shadow-md); background:var(--bg-h)}
+    .btn:active{transform:translateY(0); background:var(--bg-a)}
+    .btn:focus-visible{outline:var(--focus); outline-offset:2px}
+    .btn.secondary{--bg:color-mix(in oklab, var(--surface)80%, #fff); --fg:var(--ink); --bd:var(--border)}
+    .btn.success{--bg:var(--success); --bg-h:color-mix(in oklab, var(--success)85%, black); --bg-a:color-mix(in oklab, var(--success)70%, black)}
+
+    footer{color:var(--muted); font-size:13px; padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom)); text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="brand" href="#" aria-label="Página inicial">
+          <img src="assets/logo.png" alt="Logo do negócio">
+        </a>
+        <span class="chip" aria-hidden="true">Demonstração</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" aria-labelledby="titulo-principal">
+      <div class="grid">
+
+        <!-- 1) CELULAR SUPERIOR: VIMEO (Instalar) -->
+        <div class="device-wrap--top">
+          <h2 class="device-title" id="titulo-instalar">1 - Como instalar o App para utilizar o token</h2>
+          <div class="device" aria-label="Mockup de smartphone com vídeo: instalação do app (Vimeo)">
+            <div class="punch" aria-hidden="true"></div>
+            <div class="screen">
+              <iframe
+                id="playerVimeo1"
+                src="https://player.vimeo.com/video/1127963073?title=0&byline=0&portrait=0&badge=0&dnt=1"
+                title="Como instalar o app (Vimeo)"
+                allow="autoplay; fullscreen; picture-in-picture"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin">
+              </iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2) CELULAR PRINCIPAL: lugar preparado para o VIMEO (Utilizar) -->
+        <div class="device-wrap">
+          <h2 class="device-title" id="titulo-utilizar">2 - Como utilizar o App e Inserir o Token</h2>
+          <div class="device" aria-label="Mockup de smartphone com espaço para vídeo do Vimeo">
+            <div class="punch" aria-hidden="true"></div>
+            <div class="screen">
+              <!-- 🔧 QUANDO TIVER O LINK DO VÍDEO 2, TROQUE VIDEO_ID_SEGUNDO ABAIXO -->
+              <iframe
+					id="playerVimeo2"
+					src="https://player.vimeo.com/video/1128003525?title=0&byline=0&portrait=0&badge=0&dnt=1"
+					data-vimeo-id="1128003525"
+					title="Como utilizar o app (Vimeo)"
+					allow="autoplay; fullscreen; picture-in-picture"
+					loading="lazy"
+					referrerpolicy="strict-origin-when-cross-origin">
+				</iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+          <p class="eyebrow">Tutorial para o fornecedor parceiro</p>
+          <h1 id="titulo-principal">Guia passo a passo de como usar o token no seu smartphone</h1>
+          <p class="meta">Gravado em <strong>20:9</strong> (modelo S20 FE) • Última atualização: <span id="atualizado"></span></p>
+
+          <p class="lead">
+            Este tutorial dá suporte ao parceiro da <strong>Unimed Aeromédica</strong>,
+            com um vídeo autoexplicativo para uso do token com segurança e rapidez.
+          </p>
+          <ul class="list">
+            <li>Objetivo: grade de horários simples e geolocalização.</li>
+            <li>Pré-requisitos: celular/tablet (mín. 4GB RAM) e <strong>permissão de localização</strong>.</li>
+          </ul>
+
+          <div class="actions" role="group" aria-label="Ações do vídeo">
+            <a class="btn" href="#" id="btnPlay">▶️ Reproduzir</a>
+            <a class="btn secondary" href="#" id="btnMute">🔇 Silenciar</a>
+            <a class="btn" id="btnApp"
+               href="https://drive.google.com/drive/folders/1yNwrW_dBPcztmSGVg_5s-HGJ5y4659-X?usp=sharing"
+               target="_blank" rel="noopener noreferrer">📲 Baixar App</a>
+            <a class="btn success"
+               href="assets/tutorial-fornecedor.pdf"
+               download="Tutorial-Fornecedor.pdf"
+               aria-label="Baixar material em PDF">⬇️ Baixar Material</a>
+          </div>
+        </div>
+
+        <!-- STEPS -->
+        <div class="steps" aria-labelledby="steps-title">
+          <h2 id="steps-title">Passo a passo de como utilizar o aplicativo</h2>
+          <ol>
+            <li>Abra o app e insira o token fornecido pela Aeromédica.</li>
+            <li>Toque na maleta com a cruz para iniciar o registro dos horários.</li>
+            <li>Confirme a saída do recurso tocando em <strong>“Sim”</strong>.</li>
+            <li>Registre horários e quilometragem (KM) conforme solicitado.</li>
+            <li>Ao final, toque em <strong>Cena</strong> e depois <strong>“Excluir cena”</strong> (botão vermelho).</li>
+            <li>Toque em <strong>Finalizar</strong>.</li>
+            <li>Aguarde o fechamento automático — os dados serão enviados à plataforma.</li>
+          </ol>
+        </div>
+
+        <!-- WEB DEMO -->
+        <section class="web-demo" aria-labelledby="web-demo-title">
+          <h2 id="web-demo-title" class="web-demo__title">Como funciona na plataforma web?</h2>
+          <div class="web-demo__frame" role="region" aria-label="Vídeo de demonstração na versão web (desktop)">
+            <video class="web-demo__video" controls preload="metadata" playsinline
+                   poster="assets/poster-web.jpg"
+                   aria-label="Demonstração da plataforma na versão web (desktop)">
+              <source src="assets/demo-web.mp4" type="video/mp4" />
+              Seu navegador não suporta vídeo HTML5. Baixe:
+              <a href="assets/demo-web.mp4">assets/demo-web.mp4</a>
+            </video>
+          </div>
+          <p class="web-demo__hint">Dica: use <kbd>F</kbd> (tela cheia) • <kbd>←</kbd>/<kbd>→</kbd> (voltar/avançar 5s)</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">© <span id="ano"></span> • Todos os direitos reservados.</footer>
+
+  <!-- API do Vimeo -->
+  <script src="https://player.vimeo.com/api/player.js" defer></script>
+
+  <script>
+    // Aguarda assets + API do Vimeo
+    window.addEventListener('load', function(){
+      const $  = (s)=>document.querySelector(s);
+      const $$ = (s)=>Array.from(document.querySelectorAll(s));
+
+      const vimeo1 = $('#playerVimeo1');         // vídeo 1 (instalar)
+      const vimeo2 = $('#playerVimeo2');         // vídeo 2 (utilizar) - placeholder
+      const btnPlay=$('#btnPlay'), btnMute=$('#btnMute');
+      const atual=$('#atualizado'), ano=$('#ano');
+
+      // Preenche data
+      const now=new Date();
+      if(atual) atual.textContent=new Intl.DateTimeFormat('pt-BR',{dateStyle:'medium'}).format(now);
+      if(ano) ano.textContent=now.getFullYear();
+
+      // Se já tiver o ID do vídeo 2, monta o src automaticamente
+      if (vimeo2 && vimeo2.dataset.vimeoId && vimeo2.dataset.vimeoId !== 'VIDEO_ID_SEGUNDO') {
+        vimeo2.src = `https://player.vimeo.com/video/${vimeo2.dataset.vimeoId}?title=0&byline=0&portrait=0&badge=0&dnt=1`;
+      }
+
+      // Instâncias Vimeo
+      let player1 = null, player2 = null;
+      if (window.Vimeo) {
+        if (vimeo1) player1 = new Vimeo.Player(vimeo1);
+        if (vimeo2 && vimeo2.src) player2 = new Vimeo.Player(vimeo2);
+      }
+
+      // Controle "player atual" (qual recebe play/mute/atalhos)
+      let current = player1 ? {type:'vimeo', inst:player1} : null;
+
+      // Foco/interação define o current
+      function bindFocus(el, inst){
+        ['focus','mouseenter','click','touchstart'].forEach(ev=>{
+          el.addEventListener(ev, ()=>{ current = {type:'vimeo', inst}; sync(); }, {passive:true});
+        });
+      }
+      if (vimeo1 && player1) bindFocus(vimeo1, player1);
+      if (vimeo2 && player2) bindFocus(vimeo2, player2);
+
+      // Atualiza rótulos
+      async function sync(){
+        if(!btnPlay || !btnMute || !current) return;
+        try{
+          const paused = await current.inst.getPaused();
+          const vol = await current.inst.getVolume();
+          btnPlay.textContent = paused ? '▶️ Reproduzir' : '⏸️ Pausar';
+          btnMute.textContent = (vol === 0) ? '🔊 Ativar som' : '🔇 Silenciar';
+        }catch(e){}
+      }
+
+      // Botões
+      btnPlay?.addEventListener('click', async (e)=>{
+        e.preventDefault();
+        if(!current) return;
+        (await current.inst.getPaused()) ? current.inst.play() : current.inst.pause();
+        sync();
+      });
+      btnMute?.addEventListener('click', async (e)=>{
+        e.preventDefault();
+        if(!current) return;
+        const v = await current.inst.getVolume();
+        await current.inst.setVolume(v===0?1:0);
+        sync();
+      });
+
+      // Atalhos
+      document.addEventListener('keydown', async (e)=>{
+        const inCtrl = e.target.closest('a,button,[contenteditable],input,textarea,select');
+        if(inCtrl || !current) return;
+        if(e.code==='Space'){ e.preventDefault(); (await current.inst.getPaused()) ? current.inst.play() : current.inst.pause(); }
+        else if(e.key?.toLowerCase?.()==='m'){ const v=await current.inst.getVolume(); await current.inst.setVolume(v===0?1:0); }
+        else if(e.key==='ArrowRight'){ const t=await current.inst.getCurrentTime(); await current.inst.setCurrentTime(t+5); }
+        else if(e.key==='ArrowLeft'){ const t=await current.inst.getCurrentTime(); await current.inst.setCurrentTime(Math.max(0,t-5)); }
+        sync();
+      }, {passive:false});
+
+      // Eventos para manter labels
+      [player1, player2].filter(Boolean).forEach(p=>{
+        p.on('play', sync); p.on('pause', sync); p.on('volumechange', sync);
+      });
+
+      sync();
+    });
+  </script>
+</body>
+</html>
